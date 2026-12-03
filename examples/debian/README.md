@@ -65,3 +65,11 @@ sudo apt remove socialmediascraper-mcp
 No maintainer hooks or configuration files are installed. Removal is tested for package-owned launcher/runtime/app/docs; it is not a general cleanup of your MCP host or GitHub/OS configuration.
 
 Further developer material: [20 dated scenario guides](https://github.com/aistudio12/socialmediascraper-mcp/blob/724ae6103d7f12b5212e3e60ad5399f2b64fd36e/docs/skills/index.md), [original Node adapter](https://github.com/aistudio12/socialmediascraper-mcp-node), [SocialMediaScraper website](https://socialmediascraper.org/). Original licenses and client source are preserved.
+
+## Measured published revision
+
+The actual installer is **30,737,852 bytes**, SHA256 `969eff04e191c0db1c0f8f1e0b284725193b3be75d573b2ebf0de17bc170f12f`. [Native run47139501893](https://github.com/shisan12323/proto-socialmediascraper-mcp/actions/runs/47139501893) at recipe source `9d450c9d3800cc840f7e4d510c2c3ba57204f03b` passed **16 packaging/lifecycle checkpoints plus the separate original18 MCP assertions**, not34 additional unique tests. Private runtime22.23.5 worked as UID1001 with no Node on the caller's PATH, inside a real empty Linux network namespace. Actual derived dependencies: libc6>=2.34, libgcc-s1>=3.4, libstdc++6>=5.2. Other platforms/host applications remain unverified.
+
+The existing v0.1.1 release now has these three additional installer/proof/checksum assets; its four previous asset digests and tag were preserved. The original client release tag was not moved to claim it contained this later packaging recipe. Anonymous full installer download returned200 and matched the native-tested SHA; proof and checksum downloads were separately read back. This is direct GitHub distribution, not Debian archive acceptance.
+
+The prior schema-validation/HTTP422 and first APT `--no-download` local-file pathname failure remain public/history. The actual successful native install uses ordinary local-file APT inside network isolation, followed by native removal. APT's standard kernel/service informational output is retained in the proof. The original MCP self-test retains its historical Homebrew marker text; this run did not execute Homebrew.
