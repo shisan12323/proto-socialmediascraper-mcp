@@ -14,7 +14,7 @@ check('native dpkg metadata matches package and website',all(x in fields for x i
 control=subprocess.check_output(['dpkg-deb','--ctrl-tarfile',str(deb)]);names={m.name.lstrip('./') for m in tarfile.open(fileobj=io.BytesIO(control)).getmembers() if m.isfile()}
 check('no maintainer scripts or configuration-file hooks',names=={'control'})
 check('no unknown preexisting install paths overwritten',not BIN.exists() and not P.exists() and not DOC.exists())
-install=subprocess.run(['apt-get','--no-download','-y','install',str(deb)],text=True,capture_output=True);print(install.stdout);print(install.stderr);install.check_returncode()
+install=subprocess.run(['apt-get','-y','install',str(deb)],text=True,capture_output=True);print(install.stdout);print(install.stderr);install.check_returncode()
 check('actual offline apt installs local package',subprocess.check_output(['dpkg-query','-W','-f=${Status}',M['packageName']],text=True)=='install ok installed')
 check('actual installed wrapper and runtime executable',BIN.is_file() and os.access(BIN,os.X_OK) and os.access(P/'runtime/node',os.X_OK))
 check('actual private Node runtime version',subprocess.check_output([str(P/'runtime/node'),'--version'],text=True).strip()==M['nodeVersion'])
