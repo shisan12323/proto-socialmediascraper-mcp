@@ -1,0 +1,27 @@
+name = "SocialMediaScraper MCP"
+type = "cli"
+
+[plugin]
+description = "MIT Node stdio MCP adapter for dated request discovery and preview; real data execution is separately paid and default-off. Requires Node>=20."
+homepage-url = "https://socialmediascraper.org/"
+repository-url = "https://github.com/aistudio12/socialmediascraper-mcp-node"
+
+[resolve]
+versions = ["0.1.1"]
+
+[platform.linux]
+archs = ["x64"]
+download-file = "socialmediascraper-mcp-0.1.1-proto-linux-x64.tar.gz"
+checksum-file = "SHA256SUMS"
+archive-prefix = "socialmediascraper-mcp"
+exe-path = "launcher.cjs"
+
+[install]
+download-url = "https://github.com/shisan12323/proto-socialmediascraper-mcp/releases/download/v{version}/{download_file}"
+checksum-url = "https://github.com/shisan12323/proto-socialmediascraper-mcp/releases/download/v{version}/{checksum_file}"
+
+[install.exes.socialmediascraper-mcp]
+primary = true
+exe-path = "launcher.cjs"
+parent-exe-name = "node"
+no-bin = true
