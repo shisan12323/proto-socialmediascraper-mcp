@@ -1,0 +1,27 @@
+name: Actual Brioche recipe build install stdio and cleanup
+on:
+  push:
+    branches: [verify-brioche-socialmediascraper]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  native-linux-x64:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      BRIOCHE_DATA_DIR: ${{ runner.temp }}/sms-brioche-data
+      SOCIALMEDIASCRAPER_ENABLE_PAID_REQUESTS: "false"
+      SOCIALMEDIASCRAPER_PROCESS_BUDGET_USD: "0"
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          persist-credentials: false
+      - name: Official signed installer and current workspace-supported nightly
+        uses: brioche-dev/setup-brioche@9b82d4ee697500f7d81f6397a943935ffa3d887b
+        with:
+          version: nightly
+          install-root: ${{ runner.temp }}/sms-brioche-install
+          install-bin-dir: ${{ runner.temp }}/sms-brioche-bin
+      - name: Actual native validation, no provider keys or paid execution
+        run: python3 examples/brioche/verify-brioche.py
