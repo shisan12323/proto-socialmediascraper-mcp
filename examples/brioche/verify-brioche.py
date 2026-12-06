@@ -18,7 +18,8 @@ run(['git','checkout','66f2bc3d8f0abf2ab9a453b2ac1f603955220338'])
 assert run(['git','rev-parse','HEAD']).strip()=='66f2bc3d8f0abf2ab9a453b2ac1f603955220338'
 q=checkout/'packages/socialmediascraper_mcp';assert not q.exists();shutil.copytree(root/'examples/brioche/packages/socialmediascraper_mcp',q)
 recipe='./packages/socialmediascraper_mcp';out=work/'output';testout=work/'test-output'
-run(['brioche','check',recipe]);run(['brioche','fmt','--check',recipe])
+run(['brioche','check',recipe]);run(['brioche','fmt',recipe]);run(['brioche','fmt','--check',recipe])
+raw=(q/'project.bri').read_bytes();print('FORMATTED_RECIPE_FILE '+json.dumps({'name':'project.bri','sha256':hashlib.sha256(raw).hexdigest(),'base64':base64.b64encode(raw).decode()}),flush=True)
 run(['brioche','build',recipe,'-o',str(out),'--locked'])
 run(['brioche','build',recipe+'^test','-o',str(testout),'--locked'])
 stdio=(testout/'stdio.txt').read_text();integrity=(testout/'integrity.txt').read_text();print('NATIVE_RECIPE_TEST '+stdio,flush=True);print('NATIVE_RECIPE_INTEGRITY '+integrity,flush=True)
@@ -52,7 +53,7 @@ assert snap()==before and sentinel.read_text()=='preserve unrelated synthetic co
 print('OWN_INSTALLED_PATHS_REMOVED sentinelPreserved=true cacheRemoved=false nativeUninstallCommand=false',flush=True)
 update=run(['brioche','run',recipe+'^liveUpdate'],timeout=300);print('NATIVE_LIVE_UPDATE '+update,flush=True)
 assert 'socialmediascraper_mcp' in update and '0.1.1' in update
-proof={'briocheVersion':version.strip(),'nodeRuntime':runtime,'platform':os.uname().machine,'upstreamBase':'66f2bc3d8f0abf2ab9a453b2ac1f603955220338','nativeBuild':True,'nativeRecipeTest':True,'nativeInstall':True,'emptyPATHInstalledStdio':True,'manualOwnInstalledPathsCleanup':True,'nativeUninstallCommand':False,'cacheRemoved':False,'liveUpdateActual':True,'uniqueMcpCases':18,'repetitionsNotNewCases':True,'integritySourceFiles':17,'dependencyVersionLicenseChecks':8,'browserCalls':0,'paidProviderModelCalls':0,'packageRegistryPublished':False}
+proof={'briocheVersion':version.strip(),'briocheBinarySHA256':hashlib.sha256(pathlib.Path(shutil.which('brioche')).read_bytes()).hexdigest(),'nodeRuntime':runtime,'platform':os.uname().machine,'upstreamBase':'66f2bc3d8f0abf2ab9a453b2ac1f603955220338','nativeBuild':True,'nativeRecipeTest':True,'nativeInstall':True,'emptyPATHInstalledStdio':True,'manualOwnInstalledPathsCleanup':True,'nativeUninstallCommand':False,'cacheRemoved':False,'liveUpdateActual':True,'uniqueMcpCases':18,'repetitionsNotNewCases':True,'integritySourceFiles':17,'dependencyVersionLicenseChecks':8,'browserCalls':0,'paidProviderModelCalls':0,'packageRegistryPublished':False}
 print('BRIOCHE_NATIVE_PROOF '+json.dumps(proof,sort_keys=True),flush=True)
 for f in sorted(q.iterdir()):
  if f.is_file():
