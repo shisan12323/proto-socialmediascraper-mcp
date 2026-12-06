@@ -10,7 +10,6 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 25
     env:
-      BRIOCHE_DATA_DIR: ${{ runner.temp }}/sms-brioche-data
       SOCIALMEDIASCRAPER_ENABLE_PAID_REQUESTS: "false"
       SOCIALMEDIASCRAPER_PROCESS_BUDGET_USD: "0"
     steps:

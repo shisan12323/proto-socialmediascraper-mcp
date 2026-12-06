@@ -2,7 +2,7 @@
 import os,subprocess,pathlib,json,hashlib,shutil,base64,time,stat
 assert os.environ.get('GITHUB_ACTIONS')=='true'
 root=pathlib.Path.cwd(); checkout=root/'brioche-upstream'; runner=pathlib.Path(os.environ['RUNNER_TEMP']); work=runner/'sms-brioche-verification';assert not work.exists();work.mkdir()
-env=os.environ.copy()
+env=os.environ.copy();env['BRIOCHE_DATA_DIR']=str(runner/'sms-brioche-data')
 for key in ['GH_TOKEN','GITHUB_TOKEN','SOCIALMEDIASCRAPER_API_KEY']:env.pop(key,None)
 env['SOCIALMEDIASCRAPER_ENABLE_PAID_REQUESTS']='false';env['SOCIALMEDIASCRAPER_PROCESS_BUDGET_USD']='0'
 data=pathlib.Path(env['BRIOCHE_DATA_DIR']);assert str(data).startswith(str(runner))
