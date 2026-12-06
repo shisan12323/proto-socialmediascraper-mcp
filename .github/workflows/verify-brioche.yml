@@ -1,4 +1,4 @@
-name: Brioche proposed package native cross-distro quality
+name: Brioche proposed package complete Node runtime notice
 on:
   push:
     branches: [verify-brioche-socialmediascraper]
@@ -23,4 +23,4 @@ jobs:
           install-root: ${{ runner.temp }}/sms-brioche-install
           install-bin-dir: ${{ runner.temp }}/sms-brioche-bin
       - name: Actual native validation, no provider keys or paid execution
-        run: python3 examples/brioche/quality-brioche.py
+        run: python3 examples/brioche/notice-brioche.py
