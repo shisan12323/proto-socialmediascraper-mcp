@@ -1,4 +1,4 @@
-name: Actual Brioche recipe build install stdio and cleanup
+name: Brioche proposed package native cross-distro quality
 on:
   push:
     branches: [verify-brioche-socialmediascraper]
@@ -23,4 +23,4 @@ jobs:
           install-root: ${{ runner.temp }}/sms-brioche-install
           install-bin-dir: ${{ runner.temp }}/sms-brioche-bin
       - name: Actual native validation, no provider keys or paid execution
-        run: python3 examples/brioche/verify-brioche.py
+        run: python3 examples/brioche/quality-brioche.py
